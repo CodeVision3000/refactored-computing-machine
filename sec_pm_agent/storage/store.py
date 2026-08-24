@@ -22,7 +22,8 @@ def _ensure_dir() -> Path:
     return _DATA_DIR
 
 
-class _DecimalEncoder(json.JSONEncoder):
+class DecimalEncoder(json.JSONEncoder):
+    """JSON encoder that converts Decimal to string."""
     def default(self, obj):
         if isinstance(obj, Decimal):
             return str(obj)
@@ -42,8 +43,8 @@ def save_report(report: Report) -> Path:
     key = report.period_ending.replace("/", "-")
     dest = _ensure_dir() / f"{key}.json"
 
-    payload = _report_to_dict(report)
-    dest.write_text(json.dumps(payload, cls=_DecimalEncoder, indent=2))
+    payload = report_to_dict(report)
+    dest.write_text(json.dumps(payload, cls=DecimalEncoder, indent=2))
     return dest
 
 
@@ -60,7 +61,7 @@ def load_all_periods() -> dict[str, Report]:
     for json_file in sorted(data_dir.glob("*.json")):
         try:
             payload = json.loads(json_file.read_text())
-            report = _dict_to_report(payload)
+            report = dict_to_report(payload)
             reports[report.period_ending] = report
         except Exception as exc:
             # Don't crash on a corrupted history file
@@ -76,7 +77,7 @@ def get_period(period: str) -> Optional[Report]:
         return None
     try:
         payload = json.loads(path.read_text())
-        return _dict_to_report(payload)
+        return dict_to_report(payload)
     except Exception:
         return None
 
@@ -158,7 +159,7 @@ def _job_to_dict(job: JobStatus) -> dict:
     return d
 
 
-def _report_to_dict(report: Report) -> dict:
+def report_to_dict(report: Report) -> dict:
     return {
         "filename": report.filename,
         "period_ending": report.period_ending,
@@ -239,7 +240,7 @@ def _dict_to_job(d: dict) -> JobStatus:
     return job
 
 
-def _dict_to_report(d: dict) -> Report:
+def dict_to_report(d: dict) -> Report:
     return Report(
         filename=d.get("filename", ""),
         period_ending=d.get("period_ending", ""),

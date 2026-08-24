@@ -6,14 +6,13 @@ Provides formatted output, progress spinners, and styled prompts.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from typing import Generator
+from typing import Generator, Optional
 
 from rich.console import Console
 from rich.markdown import Markdown
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 from rich.table import Table
-from rich.text import Text
 
 from ..parser.models import Report
 
@@ -139,7 +138,3 @@ class Display:
                 )
 
             yield update
-
-
-# Make Optional importable from this module
-from typing import Optional

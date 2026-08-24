@@ -17,7 +17,7 @@ from pathlib import Path
 from rich.console import Console
 
 from .parser.pdf_parser import parse_report
-from .storage.store import list_periods, save_report
+from .storage.store import DecimalEncoder, dict_to_report, list_periods, report_to_dict, save_report
 from .ui.display import Display
 
 
@@ -78,9 +78,8 @@ Examples:
 
     if args.use_cache and cache_path.exists():
         console.print(f"[dim]Loading cached parse from {cache_path.name}...[/dim]")
-        from .storage.store import _dict_to_report
         import json
-        report = _dict_to_report(json.loads(cache_path.read_text()))
+        report = dict_to_report(json.loads(cache_path.read_text()))
         console.print(f"[green]✓[/green] Loaded {report.total_jobs} jobs from cache.")
     else:
         with display.parse_progress(args.pdf_path.name) as progress_cb:
@@ -90,10 +89,8 @@ Examples:
 
         # Cache the parse result for fast re-use
         if args.use_cache:
-            from .storage.store import _report_to_dict
             import json
-            from .storage.store import _DecimalEncoder
-            cache_path.write_text(json.dumps(_report_to_dict(report), cls=_DecimalEncoder, indent=2))
+            cache_path.write_text(json.dumps(report_to_dict(report), cls=DecimalEncoder, indent=2))
             console.print(f"[dim]Cached to {cache_path.name}[/dim]")
 
     # --- Save to history ---
