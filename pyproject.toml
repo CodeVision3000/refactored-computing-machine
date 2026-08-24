@@ -4,20 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sec-pm-agent"
-version = "0.1.0"
-description = "AI conversational agent for SEC PM Job Status Reports"
+version = "0.2.0"
+description = "SEC PM Job Status Report parser and analysis scripts for use with Claude Code"
 requires-python = ">=3.11"
 dependencies = [
-    "anthropic>=0.40.0",
     "pdfplumber>=0.11.0",
-    "pandas>=2.1.0",
-    "pydantic>=2.5.0",
-    "rich>=13.7.0",
     "python-dotenv>=1.0.0",
 ]
-
-[project.scripts]
-sec-pm-agent = "sec_pm_agent.main:main"
 
 [project.optional-dependencies]
 dev = [
@@ -27,3 +20,6 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["sec_pm_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

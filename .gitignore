@@ -11,6 +11,7 @@ build/
 .venv
 venv/
 *.parsed.json
+data/current_report.json
 data/history/
 .pytest_cache/
 .coverage
